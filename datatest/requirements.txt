@@ -1,0 +1,8 @@
+datasets
+pandas
+numpy
+pillow
+torch
+torchxrayvision
+scikit-learn
+scipy

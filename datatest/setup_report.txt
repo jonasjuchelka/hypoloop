@@ -1,0 +1,18 @@
+=== Machine ===
+python: 3.12.16 | chip: arm64 | macOS: 27.0.1
+free disk: 105 GB
+
+=== Packages ===
+  datasets         OK  5.2.0
+  pandas           OK  3.1.2
+  numpy            OK  2.5.5
+  PIL              OK  13.0.0
+  torch            OK  2.15.0
+  torchxrayvision  OK  1.5.7
+  huggingface_hub  OK  2.6.0
+Apple GPU (MPS) available: True
+
+=== NIH metadata CSV + official split lists ===
+downloaded Data_Entry_2017_v2020.csv (9.0 MB)
+downloaded train_val_list.txt (1.5 MB)
+downloaded test_list.txt (0.4 MB)

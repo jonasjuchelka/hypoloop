@@ -1,0 +1,13 @@
+datasets
+pandas
+numpy
+pillow
+pyarrow
+scikit-learn
+scipy
+anthropic
+python-dotenv
+streamlit
+chalkcompute
+pytest
+matplotlib

@@ -1,0 +1,37 @@
+
+[project]
+name = "chalk-project"
+version = "0.1.0"
+description = "Chalk project"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "chalkcompute>=2.13.13 ; (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'x86_64' and sys_platform == 'win32')",
+  "chalkpy[runtime]",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "black>=23.0",
+  "isort>=5.0",
+  "flake8>=6.0",
+  "ipython>=8.37.0",
+  "jupyter>=1.1.1",
+  "ipykernel>=6.29.5",
+  # for local offline-query snippets (get_data_as_pandas)
+  "pandas<3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.pyright]
+ignore = ["."]
+
+[tool.mypy]
+ignore_errors = true
+
+[tool.ty.rules]
+all = "ignore"

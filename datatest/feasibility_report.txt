@@ -1,0 +1,21 @@
+sample: 5000 train + 1000 test X-rays, half pneumothorax; no patient overlap: True
+embeddings: 6000 X-rays in 993s on mps
+
+=== A. Pneumothorax AUC on the test part ===
+CheXpert model as is: 0.642
+probe trained on NIH labels: 0.747
+  probe on follow-ups : AUC 0.752  (n=944, pneumothorax=496)
+  probe on AP         : AUC 0.755  (n=507, pneumothorax=202)
+  probe on PA         : AUC 0.709  (n=493, pneumothorax=298)
+(a large drop on first scans would mean the probe leans on follow-up cues, e.g. drains)
+
+=== B. Sparse autoencoder ===
+M=256, K=8: reconstruction R2 0.92, dead neurons 85%
+base rates in sample: follow-up 82%, AP 36%, pneumothorax 50%
+  neuron  75: AUC train 0.651, test 0.660 | top-100 images: pneumothorax 74%, follow-up 95%, AP 2% | predicts follow-up: AUC 0.62
+  neuron  14: AUC train 0.621, test 0.632 | top-100 images: pneumothorax 65%, follow-up 98%, AP 72% | predicts follow-up: AUC 0.62
+  neuron 251: AUC train 0.612, test 0.627 | top-100 images: pneumothorax 78%, follow-up 93%, AP 6% | predicts follow-up: AUC 0.60
+  neuron  82: AUC train 0.562, test 0.497 | top-100 images: pneumothorax 59%, follow-up 95%, AP 34% | predicts follow-up: AUC 0.59
+  neuron 125: AUC train 0.547, test 0.545 | top-100 images: pneumothorax 64%, follow-up 95%, AP 48% | predicts follow-up: AUC 0.56
+
+saved feasibility_neurons.png: one row per top neuron, its 8 strongest X-rays

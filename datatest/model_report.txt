@@ -1,0 +1,6 @@
+model weights: densenet121-res224-chex
+model outputs: ['Atelectasis', 'Consolidation', 'Pneumothorax', 'Edema', 'Effusion', 'Pneumonia', 'Cardiomegaly', 'Lung Lesion', 'Fracture', 'Lung Opacity', 'Enlarged Cardiomediastinum']
+device: mps
+feature vector per image: 1024 numbers | share of zeros: 18.7%
+pneumothorax AUC on this sample of 256: 0.687
+speed (model only): 26 images/s -> 30K images ~19 min, all 112K ~71 min (plus image loading time)

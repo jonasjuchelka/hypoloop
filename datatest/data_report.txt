@@ -1,0 +1,52 @@
+=== 1. Size ===
+images: 112120 | patients: 30805
+images per patient: median 1, max 184
+example rows: [{'patient_id': '1', 'scan_id': 0, 'image_index': '00000001_000.png'}, {'patient_id': '1', 'scan_id': 1, 'image_index': '00000001_001.png'}, {'patient_id': '1', 'scan_id': 2, 'image_index': '00000001_002.png'}]
+
+=== 2. Labels ===
+  No Finding             60361  (53.8%)
+  Infiltration           19894  (17.7%)
+  Effusion               13317  (11.9%)
+  Atelectasis            11559  (10.3%)
+  Nodule                  6331  (5.6%)
+  Mass                    5782  (5.2%)
+  Pneumothorax            5302  (4.7%)
+  Consolidation           4667  (4.2%)
+  Pleural Thickening      3385  (3.0%)
+  Cardiomegaly            2776  (2.5%)
+  Emphysema               2516  (2.2%)
+  Edema                   2303  (2.1%)
+  Fibrosis                1686  (1.5%)
+  Pneumonia               1431  (1.3%)
+  Hernia                   227  (0.2%)
+images with 2+ labels: 18.5%
+pneumothorax images: 5302 | patients with one: 1487
+
+=== 3. Age and sex ===
+age: median 49, over 100 (likely errors): 16
+sex: {'M': 63340, 'F': 48780}
+pneumothorax share by sex: {'F': 0.053, 'M': 0.0429}
+
+=== 4. First scan vs follow-up ===
+first scans: 30805, follow-ups: 81315
+pneumothorax share on first scans: 0.87%, on follow-ups: 6.19%
+(much higher on follow-ups would hint at treated cases, e.g. drains)
+
+=== 5. Official NIH CSV (view position) + official split ===
+file: Data_Entry_2017_v2020.csv | columns: ['Image Index', 'Finding Labels', 'Follow-up #', 'Patient ID', 'Patient Age', 'Patient Gender', 'View Position', 'OriginalImage[Width', 'Height]', 'OriginalImagePixelSpacing[x', 'y]']
+rows matched to the CSV: 112120 of 112120
+pneumothorax label agrees with CSV: 100.00%
+view position: {'PA': 67310, 'AP': 44810}
+pneumothorax share by view: {'AP': 0.0423, 'PA': 0.0506}
+pneumothorax share by (first scan?, view):
+                          mean   size
+followup View Position               
+False    AP             0.0439  41242
+         PA             0.0804  40073
+True     AP             0.0233   3568
+         PA             0.0068  27237
+official test split: 25596 images; patients in both splits: 0
+
+=== 6. Images ===
+example image: (224, 224) L
+saved grid_pneumothorax.png: top 2 rows = 16 pneumothorax, bottom 2 rows = 16 no finding

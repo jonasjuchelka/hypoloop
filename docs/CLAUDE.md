@@ -1,6 +1,6 @@
 # HypoLoop
 
-Spec: SPEC.md. Environment: `conda activate hypoloop` (Python 3.12), run everything from `~/hypoloop`.
+Spec: docs/SPEC.md. Environment: `conda activate hypoloop` (Python 3.12), run everything from `~/hypoloop`.
 
 # Commands
 - Run a stage: `python pipeline/01_data.py` (each stage prints a short summary and writes logs/<stage>.log)

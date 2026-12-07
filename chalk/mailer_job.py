@@ -27,7 +27,8 @@ CAPTIONS = {"1_roc.png": "ROC curves of the audited model on test X-rays, by gro
             "3_sae_sweep.png": "PyTorch SAE sweep: loss, dead neurons, best concept AUC per epoch",
             "4_seed_stability.png": "Seed stability: how often the top concepts come back in retrains",
             "5_baselines.png": "Sanity check: trained SAE vs random SAE vs shuffled labels",
-            "6_drain.png": "Drain test: model AUC with vs without a chest drain, and the SAE neurons that track drains"}
+            "6_drain.png": "Drain test: model AUC with vs without a chest drain, and the SAE neurons that track drains",
+            "7_cross_validation.png": "Cross-validation by patient: probe AUC per fold, and SAE neurons picked vs held-out"}
 
 
 def changed(night_dir, sent):

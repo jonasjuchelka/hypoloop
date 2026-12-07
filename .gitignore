@@ -18,3 +18,5 @@ chalk_features/chalk.yaml
 __pycache__/
 .pytest_cache/
 .DS_Store
+gazeloop/
+final*.tar.gz

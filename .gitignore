@@ -20,3 +20,16 @@ __pycache__/
 .DS_Store
 gazeloop/
 final*.tar.gz
+# local tool and editor config (kept on disk, not in the repo)
+.claude/
+datatest/.claude/
+datatest/.helix/
+datatest/.vscode/
+datatest/.zed/
+datatest/uv.lock
+datatest/CLAUDE.md
+docs/CLAUDE.md
+datatest/*_report.txt
+datatest/*.png
+datatest/*.npz
+v18.sh
